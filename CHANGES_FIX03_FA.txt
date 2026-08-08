@@ -1,0 +1,12 @@
+BARSAN R27 FIX03 — Voice Training / Speech-to-Text
+
+- آموزش صوتی از مسیرهای گفت‌وگو، مسیریابی و بررسی بار مستقل از آموزش تصویری کار می‌کند.
+- یک زنجیره مستقل Speech-to-Text با failover اضافه شد.
+- هر SPEECH slot می‌تواند key/base/model/path مستقل داشته باشد یا از AI slot متناظر استفاده کند.
+- سرویس‌های OpenAI-compatible transcription از طریق multipart /audio/transcriptions پشتیبانی می‌شوند.
+- Gemini Audio با GEMINI_API_KEY به‌عنوان fallback مستقل پشتیبانی می‌شود.
+- احراز هویت هر Speech/API slot به‌صورت مستقل رعایت می‌شود.
+- فرمت ضبط مرورگر به‌درستی با پسوند WEBM/M4A/WAV/OGG/MP3 ارسال می‌شود.
+- بارگذاری فایل صوتی MP3/M4A/MP4/WAV/OGG/WEBM پشتیبانی می‌شود.
+- API جدید /api/v1/speech/status وضعیت providerهای تبدیل صوت را به مدیر نشان می‌دهد.
+- پس از تبدیل موفق، نام provider/model در پنل نمایش داده می‌شود.

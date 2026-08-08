@@ -1,0 +1,12 @@
+BARSAN R27 — FIX11 Railway Boot Hardening
+
+- Healthcheck از migration و SQLite/Volume کاملاً جدا شد؛ HTTP listener قبل از schema migration بالا می‌آید.
+- /health و /healthz همیشه liveness هستند و وضعیت bootstrap را گزارش می‌کنند.
+- /readyz فقط پس از آماده شدن دیتابیس 200 می‌دهد.
+- در زمان bootstrap سایر endpointها 503 + Retry-After می‌دهند تا درخواست روی schema نیمه‌کاره اجرا نشود.
+- خطای migration داخل لاگ با BARSAN_BOOTSTRAP_ERROR و داخل /healthz نمایش داده می‌شود.
+- migration دیتابیس و ساخت ایندکس‌ها در background انجام می‌شود.
+- دیتابیس‌های قدیمی با چند is_owner قبل از unique index تعمیر می‌شوند.
+- entrypoint در صورت مشکل chown روی Railway Volume دیگر قبل از Uvicorn خارج نمی‌شود؛ در صورت نیاز runtime امن به root fallback می‌کند.
+- PORT مستقیماً از متغیر Railway خوانده می‌شود و Uvicorn روی 0.0.0.0:$PORT گوش می‌دهد.
+- healthcheck timeout دوباره به 300 ثانیه بازگردانده شد، چون liveness دیگر به bootstrap وابسته نیست.

@@ -1,0 +1,299 @@
+{
+  "release": "BARSAN_R27_FIX12_MINUTE_INPUTS_AND_TIME_DEVIATION",
+  "version": "27.0.0-fix12-minute-inputs-time-deviation",
+  "created_at_utc": "2026-08-08T20:15:17.709627+00:00",
+  "file_count": 56,
+  "secrets_included": false,
+  "features": [
+    "Cancellation operator input is minute-only; hour/minute split removed",
+    "Time-based route deviation has a dedicated minute-only delay field",
+    "Time deviation uses the manager-configured hourly waiting rate for the selected vehicle",
+    "Distance/time deviation basis remains manager-controlled and mutually exclusive",
+    "Nissan/Peykan/Khavar waiting, cancellation and pricing rules preserved",
+    "All FIX11 Railway boot hardening, liveness and background bootstrap protections preserved"
+  ],
+  "verification": {
+    "pytest": "95 passed",
+    "frontend_validation": "BARSAN_FRONTEND_VALIDATION_OK scripts=2",
+    "python_compile": "passed",
+    "shell_syntax": "passed",
+    "toml_parse": "passed"
+  },
+  "files": [
+    {
+      "name": ".dockerignore",
+      "size_bytes": 140,
+      "sha256": "9e4494ee1acce5a968d2adfad8e729d4d4f87b24495629f8dde0a9a5eca560f6"
+    },
+    {
+      "name": ".env.example",
+      "size_bytes": 9775,
+      "sha256": "d2a4c77b7468c69c00bd40bae45515007ba3a2714eeab18e0f1999a354f96992"
+    },
+    {
+      "name": ".gitignore",
+      "size_bytes": 118,
+      "sha256": "09b9fb1d4eac735539a645587832c18250683a020f8e1d5387f5f8260e05d3b5"
+    },
+    {
+      "name": "API_PROVIDERS_FA.md",
+      "size_bytes": 3266,
+      "sha256": "047afa651bd248c9c26e3f22513280f5181c137f071aed73c889b9e270180d8c"
+    },
+    {
+      "name": "CHANGES_FINAL_REVIEW6_FA.txt",
+      "size_bytes": 1555,
+      "sha256": "efdf50238ff283c97f0bb081851c6c078a25b0939d4d25bcd58c95b2161fbe59"
+    },
+    {
+      "name": "CHANGES_FIX02_FA.txt",
+      "size_bytes": 674,
+      "sha256": "5a72ae05bfcac922aa73656e8462ab3d02af6369e98b5d66a9ba72fc60e61313"
+    },
+    {
+      "name": "CHANGES_FIX03_FA.txt",
+      "size_bytes": 1201,
+      "sha256": "64b68c1040cef2c65093f084dc16f3de69e3462b40b70aee2156d2fc4afccc72"
+    },
+    {
+      "name": "CHANGES_FIX04_FAST_SOURCE_INDEX_FA.txt",
+      "size_bytes": 1403,
+      "sha256": "d161e84d985f92325b65e69dbee7c3d4c9e329e86538bf1f98fd3b1664f098d7"
+    },
+    {
+      "name": "CHANGES_FIX06_CALCULATIONS_FA.txt",
+      "size_bytes": 1917,
+      "sha256": "7a2371cfceac5c1eabb8930693d087c32a99e7154bf31cb022ab25d9242b67ea"
+    },
+    {
+      "name": "CHANGES_FIX07_CALCULATION_RULES_FA.txt",
+      "size_bytes": 2442,
+      "sha256": "7325899991153bea00811d1ce19fa41f9ca5e7b4f56b40aba4d237e286beaa65"
+    },
+    {
+      "name": "CHANGES_FIX08_SMART_TRAINING_FA.txt",
+      "size_bytes": 1841,
+      "sha256": "adb7f4fcc86c403b189144ecf92a6ea7ac6815535171ac401375347cb93c87d1"
+    },
+    {
+      "name": "CHANGES_FIX09_LIQUID_ACCESS_HUB_FA.txt",
+      "size_bytes": 1686,
+      "sha256": "febed67304a96e77de4b410cb8ed033ac695fe9ad19961c78a60719f8d12d947"
+    },
+    {
+      "name": "CHANGES_FIX10_RAILWAY_HEALTHCHECK_FA.txt",
+      "size_bytes": 1708,
+      "sha256": "85800af72ffd2dc41d859997e3699134cd06c244d533afee4cd3ec709ec21d15"
+    },
+    {
+      "name": "CHANGES_FIX11_RAILWAY_BOOT_HARDENING_FA.txt",
+      "size_bytes": 1329,
+      "sha256": "9408631f6a1734ddeb569bf536f5048b53323cd22b645cfae9dea40e03d9b6e0"
+    },
+    {
+      "name": "CHANGES_FIX12_MINUTE_INPUTS_FA.txt",
+      "size_bytes": 1331,
+      "sha256": "113e61520b743e6c1397b2c38ed086b9843a64510872f4bcadb062396aa3ce1c"
+    },
+    {
+      "name": "CHANGES_NESHAN_ROUTING_FA.md",
+      "size_bytes": 3317,
+      "sha256": "ab5745741500bf4fd0887ddf068d25be133dd5af81d9ec7cc9b9a2d2bfc96592"
+    },
+    {
+      "name": "CHANGES_PRO_FA.md",
+      "size_bytes": 1504,
+      "sha256": "e49f321ecc6504214d46abae85d8c5dfdd0a576b6d7e38c387c1ed70ea0e1e08"
+    },
+    {
+      "name": "CHANGES_R24_FA.txt",
+      "size_bytes": 1062,
+      "sha256": "91d17d2ee37b97dcbfc45b17d07e990848148f91536b3255aa11f7e1af902afa"
+    },
+    {
+      "name": "CHANGES_R25_LUXE_UI_FA.md",
+      "size_bytes": 1205,
+      "sha256": "dbb05cc3bd72c460359a79654b1b50193e81f0cbded662773a62395d1d3cea86"
+    },
+    {
+      "name": "CHANGES_R26_COMPLETE_ANSWERS_FA.md",
+      "size_bytes": 1677,
+      "sha256": "b048d9a033b0a2d098f33e316d05c9949b7b32bc744447b8a7f644e50231b215"
+    },
+    {
+      "name": "CHANGES_R27_THREE_ENGINES_FA.md",
+      "size_bytes": 1793,
+      "sha256": "c6643661cf84cf488bd10967247f2627be058d94dcefe85197c7c45dcc430376"
+    },
+    {
+      "name": "CHANGES_RAILWAY_FIX_FA.md",
+      "size_bytes": 2661,
+      "sha256": "48027ff11440be63f59822133530aead34694079ea9f1581f46053990fe75369"
+    },
+    {
+      "name": "DEPLOY_CHECKLIST_FA.txt",
+      "size_bytes": 1298,
+      "sha256": "3288ddc964a77c7d26da01bc45b8830eda9418d70dc91940be03da3565a5f5d2"
+    },
+    {
+      "name": "DESIGN_SYSTEM_FA.md",
+      "size_bytes": 2143,
+      "sha256": "0cceee0693a427cf131dcdce28ecc4cbc1ec4a60aa37176383bd5d1a26b6740f"
+    },
+    {
+      "name": "Dockerfile",
+      "size_bytes": 2265,
+      "sha256": "5bb7ea85a9d44cc6aeaae0fdc7abccdc87c293371d8aabf075062c09ab805e8a"
+    },
+    {
+      "name": "FAQ_TEMPLATE.csv",
+      "size_bytes": 1705,
+      "sha256": "9b4b30c41b152f516de59ff1195f21be32b30e7916352305fb3506dadc57768a"
+    },
+    {
+      "name": "FIGMA_TOKENS.json",
+      "size_bytes": 1646,
+      "sha256": "1082d4af9d5f4cc36bfb1addbaa4ef1b9ab75d9b9183559fdc7acf46d2bc4350"
+    },
+    {
+      "name": "NESHAN_ROUTING_FA.md",
+      "size_bytes": 2476,
+      "sha256": "13d48402fdbed7f2123f3c74d6c2c9baafe34a2f350773cd24ef4861224fcafa"
+    },
+    {
+      "name": "Procfile",
+      "size_bytes": 110,
+      "sha256": "89c8cd7bd24869cdea6a5535192a4df127d3bb1cda9b53fcf2f644abf137f889"
+    },
+    {
+      "name": "RAILWAY_FIX_FA.md",
+      "size_bytes": 2873,
+      "sha256": "fedf8d1d0006055c74b7fc623c3e3cd61e975e622b185146f6585122a3e7856e"
+    },
+    {
+      "name": "README_PRO_FA.md",
+      "size_bytes": 4934,
+      "sha256": "f7d529d53ebeb1f10eb65b5bd8c3cf56b3f2a9e714f8ed55747f88d4ffb43214"
+    },
+    {
+      "name": "README_UPLOAD_FIRST_FA.txt",
+      "size_bytes": 1996,
+      "sha256": "b2127ca21e1ba79ae1f5d038d97083c63ce2cd43ed489943e539b56461763be6"
+    },
+    {
+      "name": "UPLOAD_TO_GITHUB_FLAT_FA.txt",
+      "size_bytes": 1047,
+      "sha256": "d080a351b818991e63f28f67db4573c6a907f57d5252a25bf85de0db4e4b80d3"
+    },
+    {
+      "name": "barsan_cargo.py",
+      "size_bytes": 9964,
+      "sha256": "0430c92a5ef98ed43ecd4ef6bfde8a18c01dde584229fe5ad6148984329bfb83"
+    },
+    {
+      "name": "barsan_core/__init__.py",
+      "size_bytes": 466,
+      "sha256": "75fac50cf2ae1af77f4ec0b975f3e78c299c074aa6417f3d86e9e5616bcbedac"
+    },
+    {
+      "name": "barsan_core/fastpath.py",
+      "size_bytes": 2381,
+      "sha256": "e2a7047c1136a7ff6c05b0c56ab7a29ec2a82b67ec24b262035b0c454e0edd31"
+    },
+    {
+      "name": "barsan_core/math_engine.py",
+      "size_bytes": 4464,
+      "sha256": "3a80ba4e62f2b4c5c7af3166a9169e3456e2b58367a17701de1fdc7483decc49"
+    },
+    {
+      "name": "barsan_core/providers.py",
+      "size_bytes": 6575,
+      "sha256": "7c0793f2adee252e7ac79f8f86030730d422a26b623acdc5337eea56f0280838"
+    },
+    {
+      "name": "barsan_core/training.py",
+      "size_bytes": 1699,
+      "sha256": "e61236ebaf5cc028c52f78b95766d523da4bc16249e3a9158580ebe8e4da610e"
+    },
+    {
+      "name": "barsan_core_flat.py",
+      "size_bytes": 13949,
+      "sha256": "d6c3b5a516ef4b8f720c9905913993a38ea4fead2d466a85459e2046097f85ff"
+    },
+    {
+      "name": "barsan_location.py",
+      "size_bytes": 19756,
+      "sha256": "2ce68712436b10f1573202a4afdf1e492be5b134588572e367cb5382ba955383"
+    },
+    {
+      "name": "barsan_math_templates.py",
+      "size_bytes": 10071,
+      "sha256": "4a5539e837f88e1ac2c2d5deb55f0fb5a9c411d8ea55324b730d47465d2502c0"
+    },
+    {
+      "name": "benchmark_fastpaths.py",
+      "size_bytes": 1976,
+      "sha256": "8e1c9971e6f2c6ff7a884ad1bf7375ae4e9d193ce6fc92e419e32d34ef0b12a2"
+    },
+    {
+      "name": "entrypoint.sh",
+      "size_bytes": 2834,
+      "sha256": "bc0d752dda5899990852d9ce38064d6946bdaa0e6a866c77f1976abc3c0c8a2c"
+    },
+    {
+      "name": "main.py",
+      "size_bytes": 427799,
+      "sha256": "df2c72d38c08acd7837836a00562ecbf4b862139a36ad3b7310893363ba1a133"
+    },
+    {
+      "name": "nixpacks.toml",
+      "size_bytes": 263,
+      "sha256": "4f2f95db789c8f235822670540d6209ab14e76366b990d3856732b39f7359105"
+    },
+    {
+      "name": "pyproject.toml",
+      "size_bytes": 204,
+      "sha256": "2978c96687f12171bb0bebbbc09b43c18a50db6e7ead136c63e0bc1af584b5b2"
+    },
+    {
+      "name": "pytest.ini",
+      "size_bytes": 76,
+      "sha256": "5a731180df67ccb4e2136cd0d8e18f80e74ab8529dfb7bcf854cb187e76d5723"
+    },
+    {
+      "name": "railway.toml",
+      "size_bytes": 262,
+      "sha256": "629ad5067a96a8ede45cd2e1cd48697b69e29db65cfa235c19363ff1bd748404"
+    },
+    {
+      "name": "requirements-dev.txt",
+      "size_bytes": 66,
+      "sha256": "eb88aab6752c90819e5dad949375f26e4590c7f34f6bbec9860e33fbcaff4427"
+    },
+    {
+      "name": "requirements.lock.txt",
+      "size_bytes": 196,
+      "sha256": "fb1b408ba2209e0acd9041dac759b782b33306f032b591ff662fc013c1461d43"
+    },
+    {
+      "name": "requirements.txt",
+      "size_bytes": 196,
+      "sha256": "fb1b408ba2209e0acd9041dac759b782b33306f032b591ff662fc013c1461d43"
+    },
+    {
+      "name": "test_release.py",
+      "size_bytes": 93396,
+      "sha256": "f9ccd9ddfba8cad3d84b3765ba6f4561ec54569badd5fe122d340a5850191799"
+    },
+    {
+      "name": "ui_templates.py",
+      "size_bytes": 200997,
+      "sha256": "fd98fd09520e218e60cff2f1c18df1cb3c566f7bce6a9a9f89510746e7481fb0"
+    },
+    {
+      "name": "validate_frontend.py",
+      "size_bytes": 1264,
+      "sha256": "478102f15b39aea327fa92aba6d996fc16b6efbf5a164aa0ce06f01f29d0f18c"
+    }
+  ]
+}

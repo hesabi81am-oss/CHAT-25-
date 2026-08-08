@@ -1,0 +1,22 @@
+BARSAN R27 — FIX10 Railway Healthcheck
+
+مشکل:
+- Build و Deploy در Railway موفق می‌شد اما Healthcheck پس از حدود ۵ دقیقه Fail می‌شد.
+- علت اصلی: بازسازی FTS، ایندکس معنایی، ایندکس جمله‌ای و آموزش‌ها داخل ASGI Startup انجام می‌شد و روی Volume دارای منابع زیاد، سرور تا پایان این پردازش‌ها HTTP پاسخ نمی‌داد.
+
+اصلاحات:
+1) بازسازی ایندکس‌های سنگین از Startup همگام خارج شد.
+2) Uvicorn ابتدا بالا می‌آید و /healthz فوراً HTTP 200 می‌دهد.
+3) ایندکس‌ها پس از بالا آمدن سرویس با asyncio.to_thread در پس‌زمینه تکمیل می‌شوند تا Event Loop قفل نشود.
+4) مراحل ایندکس در تراکنش‌های جدا اجرا می‌شوند تا قفل نوشتن SQLite بین مراحل آزاد شود.
+5) /healthz به async endpoint تبدیل شد و وابستگی به دیتابیس/AI ندارد.
+6) /healthz و /readyz وضعیت background_indexing را نمایش می‌دهند.
+7) Railway healthcheck timeout از 300 به 600 ثانیه افزایش یافت (لایه اطمینان دوم).
+8) تست رگرسیون اضافه شد که عمداً ایندکس‌سازی را متوقف می‌کند و تأیید می‌کند /healthz همچنان 200 می‌دهد.
+
+اعتبارسنجی:
+- 94 تست pytest پاس شد.
+- Frontend validation پاس شد.
+- Python compile پاس شد.
+- railway.toml با tomllib معتبر است.
+- startup واقعی Uvicorn و /healthz و /readyz موفق بود.

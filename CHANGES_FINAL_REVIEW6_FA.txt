@@ -1,0 +1,26 @@
+BARSAN R27 — بازبینی نهایی شش‌مرحله‌ای
+
+1) سلامت پایه:
+- Compile تمام فایل‌های Python
+- اجرای کل pytest
+- اعتبارسنجی Frontend
+
+2) جداسازی و دسترسی:
+- چهار موتور عملیاتی و Feature Gateها بازبینی شدند.
+- منابع عمومی گفت‌وگو دیگر وارد موتور بررسی بار نمی‌شوند؛ موتور بار فقط آموزش دامنه cargo و منطق خودش را مصرف می‌کند.
+
+3) دیتابیس و Restart:
+- رفع ایرادی که در Startup می‌توانست visibility/role/department آموزش خصوصی را public کند.
+- سطح دسترسی آموزش‌ها بعد از Restart و ensure_schema حفظ می‌شود.
+
+4) Frontend:
+- شناسه‌های تکراری، handlerهای inline، توابع JS و شناسه‌های getElementById بررسی شدند.
+- منوی Liquid و منوی مدیر بدون خطای ساختاری تأیید شد.
+
+5) محاسبات:
+- نیسان 60+15، پیکان 50+15، خاور 120+30 برای مقصدهای اضافه بازآزمایی شد.
+- کنسلی، توقف، انحراف کیلومتری/زمانی و تغییر نرخ مدیر بازآزمایی شدند.
+
+6) Railway/Deployment:
+- startCommand اضافی Railway حذف شد تا Docker ENTRYPOINT/CMD تنها مسیر اجرای production باشد.
+- syntax entrypoint، dependencyهای پروژه، نبود secret هاردکدشده و Startup/Healthcheck بررسی شدند.
